@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra historia ❤️</title>
+    <meta name="theme-color" content="#07101f">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-escena="sobre">
+
+    <!-- Paisaje nocturno, siempre de fondo -->
+    <div class="paisaje" aria-hidden="true">
+        <canvas id="estrellas"></canvas>
+        <div class="luna"></div>
+        <svg viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice">
+            <defs>
+                <linearGradient id="m1" x2="0" y2="1"><stop stop-color="#2c4474"/><stop offset="1" stop-color="#1a2b52"/></linearGradient>
+                <linearGradient id="m2" x2="0" y2="1"><stop stop-color="#1c2f58"/><stop offset="1" stop-color="#0f1b38"/></linearGradient>
+            <linearGradient id="m3" x2="0" y2="1"><stop stop-color="#5d77a8"/><stop offset="1" stop-color="#14264a"/></linearGradient></defs>
+            <path fill="url(#m1)" d="M0 270 140 190l110 60 170-140 150 120 120-70 180 120 170-150 160 130 130-80 270 130v220H0z"/>
+            <path fill="url(#m2)" d="M0 350c160-70 280-50 420-10s260 20 420-40 300-30 440 10 220 10 320-30v220H0z"/>
+            <g id="pueblo" fill="#ffd9b0"></g>
+            <rect class="lago" y="398" width="1600" height="110" fill="url(#m3)"/><g class="reflejos" stroke="#ffe9dc" stroke-width="2" stroke-linecap="round" id="reflejos"></g><g class="cisnes"><g transform="translate(960 442) scale(.85)"><g id="cisne"><path fill="#f7f3fb" d="M-74 -4C-80 -20-66 -30-50 -26-34 -38-8 -34 2 -15 7 -3-3 8-20 8H-52C-64 8-72 5-74 -4z"/><path fill="#d5d3ea" d="M-62 -10C-46 -28-22 -26-12 -12-26 2-48 2-62 -10z"/><path d="M-6 -8C14 -22-20 -42-4 -62 3 -71 16 -66 14 -55" fill="none" stroke="#f7f3fb" stroke-width="7.5" stroke-linecap="round"/><path fill="#f08a5d" d="M10 -56l8 0 2 10z"/></g><use href="#cisne" transform="translate(34) scale(-1 1)"/></g></g><path fill="#070d1c" d="M0 424c150-16 330 2 470 38 80 20 130 30 160 38H0zM1600 414c-160-8-300 10-400 44-60 20-90 32-110 42h510z"/>
+            <g id="pinos" fill="#070d1c"></g>
+        </svg>
+    </div>
+
+    <!-- 1. Sobre -->
+    <section class="escena" id="e-sobre">
+        <h1 class="script">Esta carta es para ti ❤️</h1>
+        <div class="sobre" id="sobre" role="button" tabindex="0" aria-label="Abrir el sobre">
+            <div class="s-carta"><span class="script">Para ti</span><small>de mí, con todo el corazón</small></div>
+            <div class="s-frente"></div>
+            <div class="s-solapa"></div>
+            <div class="s-corazon"><svg viewBox="0 0 32 30"><path d="M16 28C6 20 1 14 2 8 3 1 13 0 16 8c3-8 13-7 14 0 1 6-4 12-14 20z"/></svg></div>
+        </div>
+        <p class="pista" id="pista">Presiona el sobre para descubrirlo</p>
+        <button class="boton" id="abrir" hidden>Abrir mi carta</button>
+    </section>
+
+    <!-- 2. Libro -->
+    <section class="escena" id="e-libro" hidden>
+        <div class="libro" id="libro"></div>
+        <nav class="navegar">
+            <button class="boton chico" id="anterior">‹ Anterior</button>
+            <span id="cuenta"></span>
+            <button class="boton chico" id="siguiente">Siguiente ›</button>
+        </nav>
+    </section>
+
+    <!-- Caras del libro; script.js las reparte en las hojas -->
+    <div id="caras" hidden>
+        <article class="cara piel portada" data-nombre="Portada">
+            <div class="filete"></div>
+            <figure class="arco"><img src="assets/images/foto1.jpg" alt="Nosotros dos" style="object-position:50% 50%"></figure>
+            <h2 class="script">Nuestro Capítulo Más Bonito</h2>
+            <p>2026, contado en fotos</p>
+        </article>
+
+        <article class="cara papel dedicatoria" data-nombre="Dedicatoria">
+            <svg class="trazo" viewBox="0 0 160 50"><path d="M4 34c22-14 40 8 58-4 8-6 2-18-6-16-8 2-6 16 14 26 8-14 14-26 4-29-7-2-9 6-6 11M70 40c10-2 26-10 28-20 2-9-9-10-12-2-3-8-14-6-12 3 2 8 12 14 16 18 14-10 40 4 66-8"/></svg>
+            <p class="script">Como los cisnes, yo te elijo a ti</p>
+            <p><em>Hoy, mañana y todos los años que vengan.</em></p>
+            <p class="mano">Con amor, tu persona</p>
+        </article>
+
+        <article class="cara papel recuerdos" data-nombre="Nuestros recuerdos">
+            <h2 class="script">Nuestros Recuerdos</h2>
+            <div id="polaroids"></div>
+        </article>
+
+        <article class="cara papel momentos" data-nombre="Momentos especiales">
+            <h2 class="script">Momentos Especiales</h2>
+            <div class="mosaico" id="mosaico"></div>
+        </article>
+
+        <article class="cara papel carta" data-nombre="Lo que quiero decirte">
+            <h2 class="script">Lo que quiero decirte</h2>
+            <div class="renglones" id="carta" tabindex="0"></div>
+            <button class="enlace" id="completa">Mostrar toda la carta</button>
+        </article>
+
+        <article class="cara noche despedida" data-nombre="Despedida del 2026">
+            <b class="gigante">2026</b>
+            <figure class="medalla"><img src="assets/images/foto5.jpg" alt="Celebrando juntos" style="object-position:50% 45%"></figure>
+            <p class="palabras" id="gracias">Gracias 2026 por cada sonrisa, cada abrazo, cada aventura y cada recuerdo que permanecerá para siempre</p>
+        </article>
+
+        <article class="cara noche bienvenida" data-nombre="Bienvenido 2027">
+            <p class="script">Bienvenido</p>
+            <b class="oro">2027</b>
+            <p class="palabras">365 nuevas oportunidades, 12 nuevos capítulos y miles de sueños por cumplir</p>
+            <div class="faltan" id="faltan"></div>
+        </article>
+
+        <article class="cara piel contraportada" data-nombre="Fin del capítulo">
+            <div class="filete"></div>
+            <svg viewBox="0 0 32 30" class="cora"><path d="M16 28C6 20 1 14 2 8 3 1 13 0 16 8c3-8 13-7 14 0 1 6-4 12-14 20z"/></svg>
+            <p class="script">Y el siguiente capítulo empieza a medianoche…</p>
+            <button class="boton" id="medianoche">Ir a la medianoche</button>
+        </article>
+    </div>
+
+    <!-- 3. Medianoche -->
+    <section class="escena" id="e-final" hidden>
+        <div class="reloj" id="reloj">
+            <svg viewBox="0 0 300 300">
+                <circle class="aro" cx="150" cy="150" r="142"/><circle class="esfera" cx="150" cy="150" r="131"/>
+                <g id="marcas"></g>
+                <path id="hora" d="M145 158 150 78l5 80z"/><path id="minuto" d="M146 162 150 44l4 118z"/>
+                <path id="segundo" d="M149 172V34h2v138z"/><circle class="aro" cx="150" cy="150" r="7"/>
+            </svg>
+            <p id="conteo"></p>
+        </div>
+        <div class="cierre" id="cierre" hidden>
+            <h2>GOODBYE 2026</h2>
+            <h2 class="oro">WELCOME 2027 ❤️</h2>
+            <p>Que este nuevo año nos encuentre como siempre: de la mano, riendo y con mil historias por vivir</p>
+            <button class="boton" id="otra">Volver a leer nuestra historia</button>
+        </div>
+    </section>
+
+    <canvas id="efectos" aria-hidden="true"></canvas>
+
+    <!-- Reproductor -->
+    <aside class="musica" id="musica" aria-label="Reproductor de música" hidden>
+        <div class="video" id="video"><div id="youtube"></div></div>
+        <div class="disco" id="disco"><i></i></div>
+        <div class="datos">
+            <b id="cancion"></b><span id="artista"></span>
+            <div class="avance"><time id="t1">0:00</time><input type="range" id="barra" min="0" max="1000" value="0" aria-label="Avance de la canción"><time id="t2">0:00</time></div>
+        </div>
+        <button class="play" id="play" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pausa" d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button>
+        <label class="volumen"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13"/></svg><input type="range" id="volumen" min="0" max="100" value="70" aria-label="Volumen"></label>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+</html>
